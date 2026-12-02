@@ -36,3 +36,29 @@ export async function clearUserLocale() {
     const cookieStore = await cookies();
     cookieStore.delete(COOKIE_NAME);
 }
+
+const TIMEZONE_COOKIE = 'NEXT_TIMEZONE';
+
+export async function getUserTimeZone(): Promise<string> {
+    const cookieStore = await cookies();
+
+    return cookieStore.get(TIMEZONE_COOKIE)?.value ?? 'UTC';
+}
+
+export async function setUserTimeZone(timeZone: string) {
+    const cookieStore = await cookies();
+
+    const currentTimeZone = cookieStore.get(TIMEZONE_COOKIE)?.value;
+
+    if (currentTimeZone === timeZone) {
+        return false;
+    }
+
+    cookieStore.set(TIMEZONE_COOKIE, timeZone, {
+        path: '/',
+        maxAge: 60 * 60 * 24 * 365,
+        sameSite: 'lax'
+    });
+
+    return true;
+}

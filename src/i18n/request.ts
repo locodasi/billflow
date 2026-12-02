@@ -1,10 +1,11 @@
 import { getRequestConfig } from 'next-intl/server';
-import { getUserLocale } from '@/lib/locale';
+import { getUserLocale, getUserTimeZone } from '@/lib/locale';
 
 const namespaces = ['login', 'invoices', "common", "settings", "clients", "payments", "sidenav", "metrics"] as const;
 
 export default getRequestConfig(async () => {
     const locale = await getUserLocale();
+    const timeZone = await getUserTimeZone();
 
     const modules = await Promise.all(
         namespaces.map((ns) => import(`../../messages/${locale}/${ns}.json`))
@@ -14,5 +15,5 @@ export default getRequestConfig(async () => {
         namespaces.map((ns, i) => [ns, modules[i].default])
     );
 
-    return { locale, messages };
+    return { locale, messages, timeZone };
 });

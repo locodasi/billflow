@@ -25,5 +25,16 @@
             "header": "Recibo rechazado",
             "text": "Te avisamos cuando se rechaza tu pago"
         }
+    },
+    "token": {
+        "header": "Tokens de API",
+        "text": "Usalo para conectar Billflow con herramientas externas.",
+        "createdAt": "Creado el {date, date, medium}",
+        "lastUsed": "Último uso hace {time}",
+        "create": "Crear token",
+        "renew": "Renovar",
+        "delete": "Eliminar",
+        "copy": "Copiar",
+        "copyNow": "Copialo ahora. No vas a poder verlo de nuevo"
     }
 }

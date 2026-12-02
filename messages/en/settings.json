@@ -25,5 +25,16 @@
       "header": "Receipt rejected",
       "text": "We'll notify you when your payment is rejected"
     }
+  },
+  "token": {
+      "header": "API Tokens",
+      "text": "Use it to connect Billflow with external tools.",
+      "createdAt": "Created on {date, date, medium}",
+      "lastUsed": "Last used {time} ago",
+      "create": "Create token",
+      "renew": "Renew",
+      "delete": "Delete",
+      "copy": "Copy",
+      "copyNow": "Copy it now. You won't be able to see it again."
   }
 }
