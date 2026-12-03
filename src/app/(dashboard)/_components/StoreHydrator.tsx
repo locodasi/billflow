@@ -1,10 +1,8 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { useAuthStore } from "@/stores/authStore";
 import { DEFAULT_SETTINGS, Language, Role, UserSettingsInput, useUserStore } from "@/stores/userStore";
 import { useProjectsStore } from "@/stores/projectStore";
-import { Session } from "@supabase/supabase-js";
 import { Project } from "@/types/project";
 import { deepMerge } from "@/lib/deep-merge";
 import { DashboardSkeleton } from "./DashboardSkeleton";
@@ -31,8 +29,8 @@ function getServerSnapshot() {
     return false;
 }
 
-export function StoreHydrator({ session, profile, projects, children }: {
-    session: Session;
+export function StoreHydrator({ userId, profile, projects, children }: {
+    userId: string;
     profile: { full_name: string | null; email: string | null; language: string; role: string; settings: UserSettingsInput | null; } | null;
     projects: Project[];
     children: React.ReactNode;
@@ -42,11 +40,9 @@ export function StoreHydrator({ session, profile, projects, children }: {
     useState(function initializeStores() {
         if (typeof window === "undefined") return false;
 
-        useAuthStore.setState({ session });
-
         if (profile) {
             useUserStore.setState({
-                userId: session.user.id,
+                userId,
                 fullName: profile.full_name ?? "",
                 email: profile.email ?? "",
                 language: toLanguage(profile.language),
