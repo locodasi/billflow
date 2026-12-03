@@ -4,7 +4,7 @@ import { createServerClient } from "@/lib/supabase.server";
 import { Language } from "@/stores/userStore";
 import { SupabaseClient } from "@supabase/supabase-js";
 
-const getUserData = async (supabase: SupabaseClient) => {
+export const getUserData = async (supabase: SupabaseClient) => {
     const { data: userData, error } = await supabase.auth.getUser();
 
     if (error || !userData.user) {

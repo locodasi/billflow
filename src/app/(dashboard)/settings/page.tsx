@@ -2,7 +2,7 @@
 
 import styled from "styled-components";
 
-import { useFormatter, useNow, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 
 import { Language, useUserStore } from "@/stores/userStore";
 
