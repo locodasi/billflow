@@ -31,6 +31,12 @@ const TokenSection = () => {
 
     const [loading, setLoading] = useState(true);
 
+    const format = useFormatter();
+
+    const now = useNow({
+        updateInterval: 60 * 1000
+    });
+
     useEffect(() => {
         const loadToken = async () => {
             try {
@@ -87,13 +93,6 @@ const TokenSection = () => {
     };
 
     const getLastUse = (date: string) => {
-
-        const format = useFormatter();
-
-        const now = useNow({
-            updateInterval: 60 * 1000
-        });
-
         const lastUsed = new Date(date);
 
         return t("lastUsed", { time: format.relativeTime(lastUsed, now) })
