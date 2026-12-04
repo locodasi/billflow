@@ -47,10 +47,11 @@ export async function proxy(req: NextRequest) {
         }
     );
 
-    const { data: { session } } = await supabase.auth.getSession();
+    const { data } = await supabase.auth.getClaims();
+    const claims = data?.claims;
 
 
-    const isAuth = !!session;
+    const isAuth = !!claims;
     const pathname = req.nextUrl.pathname;
     const isPublicRoute = PUBLIC_ROUTES.some(route => pathname.startsWith(route));
     const isLoginPage = pathname.startsWith("/login");
@@ -68,7 +69,7 @@ export async function proxy(req: NextRequest) {
         req.nextUrl.pathname.startsWith(route)
     );
 
-    const role = session?.user?.app_metadata?.role;
+    const role = claims?.app_metadata?.role;
 
     if (isAuth && isAdminZone && role !== "admin") {
         return NextResponse.redirect(new URL("/invoices", req.url));

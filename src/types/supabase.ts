@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.18"
   }
   graphql_public: {
     Tables: {
@@ -39,6 +39,48 @@ export type Database = {
   }
   public: {
     Tables: {
+      api_keys: {
+        Row: {
+          created_at: string
+          hashed_key: string
+          id: string
+          last_used_at: string | null
+          name: string
+          prefix: string
+          revoked_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          hashed_key: string
+          id?: string
+          last_used_at?: string | null
+          name?: string
+          prefix: string
+          revoked_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          hashed_key?: string
+          id?: string
+          last_used_at?: string | null
+          name?: string
+          prefix?: string
+          revoked_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "api_keys_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       clients: {
         Row: {
           created_at: string
@@ -47,6 +89,7 @@ export type Database = {
           name: string
           profile_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -81,6 +124,7 @@ export type Database = {
           invoice_id: string
           payment_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_applied: number
           amount_applied_usd: number
@@ -145,6 +189,7 @@ export type Database = {
           pdf_path: string | null
           project_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           amount_usd: number
@@ -198,6 +243,7 @@ export type Database = {
           invoice_id: string
           payment_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_applied: number
           amount_applied_usd: number
@@ -251,6 +297,7 @@ export type Database = {
           receipt_pdf_path: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           amount_usd: number
@@ -304,8 +351,9 @@ export type Database = {
           id: string
           language: string
           role: string
-          settings: Json
+          settings: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -313,7 +361,7 @@ export type Database = {
           id: string
           language?: string
           role?: string
-          settings?: Json
+          settings?: NonNullable<Json>
         }
         Update: {
           created_at?: string
@@ -322,7 +370,7 @@ export type Database = {
           id?: string
           language?: string
           role?: string
-          settings?: Json
+          settings?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -333,6 +381,7 @@ export type Database = {
           id: number
           payment_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -364,6 +413,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           bill_address?: string | null
           client_id: string
@@ -408,6 +458,7 @@ export type Database = {
           project_count: number | null
           total_invoiced_usd: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       invoice_summary: {
@@ -431,6 +482,7 @@ export type Database = {
           pending_amount: number | null
           project_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "invoices_project_id_fkey"
@@ -460,6 +512,7 @@ export type Database = {
           total_invoiced: number | null
           total_pending: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "projects_client_id_fkey"
@@ -547,6 +600,15 @@ export type Database = {
       }
       get_user_role: { Args: { user_id: string }; Returns: string }
       is_project_owner: { Args: { project_id: string }; Returns: boolean }
+      renew_api_key: {
+        Args: { p_hashed_key: string; p_key_id: string; p_prefix: string }
+        Returns: {
+          created_at: string
+          id: string
+          last_used_at: string
+          prefix: string
+        }[]
+      }
       update_profile_setting: {
         Args: { p_path: string[]; p_profile_id: string; p_value: Json }
         Returns: undefined

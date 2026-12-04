@@ -15,6 +15,9 @@ import Switch, { Subtitle, TextWrapper, Title } from "@/components/Switch";
 import { UserData, UserImg } from "../_components/UserButton";
 import { LogoutButton, Modes } from "../_components/UserButtonModal";
 import { updateUserLanguage, updateUserSettings } from "./actions";
+import { useState } from "react";
+import Icon from "@/components/icons/Icon";
+import TokenSection from "./_components/TokenSection";
 
 const SettingsPage = () => {
 
@@ -43,7 +46,6 @@ const SettingsPage = () => {
 
         updateUserSettings(["notifications", "email", email], value);
     }
-
 
     return (
         <>
@@ -81,7 +83,7 @@ const SettingsPage = () => {
                     />
                 </Section>
 
-                <Section title={t("notifications.header")} description={t("notifications.text")} last>
+                <DropdownSection title={t("notifications.header")} description={t("notifications.text")}>
                     <Switch type="primary" isOn={settings.notifications.email.invoiceUploaded || false} handleToggle={() => handleNotificationsEmailSettingsChange("invoiceUploaded", !settings.notifications.email.invoiceUploaded)} right={false} styles={{ justifyContent: "space-between" }}>
                         <TextWrapper>
                             <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
@@ -109,7 +111,11 @@ const SettingsPage = () => {
                             <Subtitle>{t("notifications.payload-rejected.text")}</Subtitle>
                         </TextWrapper>
                     </Switch>
-                </Section>
+                </DropdownSection>
+
+                <DropdownSection title={t("token.header")} description={t("token.text")}>
+                    <TokenSection />
+                </DropdownSection>
             </div>
         </>
     )
@@ -154,6 +160,26 @@ const Section = ({ title, description, last = false, children }: { title: string
                 <SectionDescription>{description}</SectionDescription>
             </div>
             {children}
+        </SectionWrapper>
+    )
+}
+
+const DropdownSection = ({ title, description, children }: { title: string, description: string, children: React.ReactNode }) => {
+
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+        <SectionWrapper $last={false}>
+            <div style={{ display: "flex", justifyContent:"space-between", alignItems:"center" }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.1rem" }}>
+                    <SectionTitle>{title}</SectionTitle>
+                    <SectionDescription>{description}</SectionDescription>
+                </div>
+
+                <Icon icon={isOpen ? "nav-arrow-up" : "nav-arrow-down"} size={24} onClick={()=>setIsOpen(!isOpen)}/>
+            </div>
+
+            {isOpen && children}
         </SectionWrapper>
     )
 }

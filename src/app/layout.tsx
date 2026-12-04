@@ -12,6 +12,7 @@ import { LanguageSync } from "./_components/LanguageSync";
 import ProjectSync from "./_components/ProjectSync";
 
 import SWRegister from './sw-register'
+import TimeZoneDetector from "./_components/TimeZoneDetector";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -71,6 +72,7 @@ export default async function RootLayout({
       </head>
 
       <body className="min-h-full flex flex-col">
+      <TimeZoneDetector />
         <SWRegister />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <StyledComponentsRegistry>

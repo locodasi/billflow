@@ -16,9 +16,10 @@ export default async function DashboardLayout({
 }) {
     const supabase = await createServerClient();
 
-    const { data: { session } } = await supabase.auth.getSession();
+    const { data: claimsData } = await supabase.auth.getClaims();
+    const userId = claimsData?.claims.sub;
 
-    if (!session) {
+    if (!userId) {
         redirect("/login");
     }
 
@@ -26,7 +27,7 @@ export default async function DashboardLayout({
         supabase
             .from("profiles")
             .select("full_name, email, language, role, settings")
-            .eq("id", session.user.id)
+            .eq("id", userId)
             .single(),
         supabase
             .from("projects")
@@ -47,7 +48,7 @@ export default async function DashboardLayout({
         <DashboardContainer>
             <AuthListener />
 
-            <StoreHydrator session={session} profile={normalizedProfile} projects={projects ?? []}>
+            <StoreHydrator userId={userId} profile={normalizedProfile} projects={projects ?? []}>
                 <Sidenav />
                 <MobileHeader />
                 <Main>

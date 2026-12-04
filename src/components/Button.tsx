@@ -83,9 +83,9 @@ const Button: React.FC<ButtonProps> = ({ text, onClick, type = "default", disabl
     return(
         // <div> removed this recently to give it 100% width (check if it breaks anything)
             <ButtonComponent onClick={onClick} disabled={disabled} style={cssStyles} $border={border} $size={size} type={buttonType}>
-                {firstIcon && <ReturnIcon icon={firstIcon} size={ICON_SIZE[size]} iconColor="var(--Icons-icon-700)" grab/>}
+                {firstIcon && <ReturnIcon icon={firstIcon} size={ICON_SIZE[size]} iconColor="var(--Icons-icon-700)" grab className="icon"/>}
                 {text}
-                {secondIcon && <ReturnIcon icon={secondIcon} size={ICON_SIZE[size]} iconColor="var(--Icons-icon-700)" grab/>}
+                {secondIcon && <ReturnIcon icon={secondIcon} size={ICON_SIZE[size]} iconColor="var(--Icons-icon-700)" grab className="icon"/>}
             </ButtonComponent>
         // </div>
     )
@@ -361,7 +361,7 @@ const OutlineErrorButton = styled(Wrapper)`
     /* Effects/Shadows/button-shadow-base */
     box-shadow: 0 1px 2px 0 rgba(21, 28, 36, 0.05);
 
-    color: var(--Components-Buttons-button-error-fg, #DE1212);
+    color: var(--Components-Buttons-button-error-fg, #DE1212); 
 
     .icon path {
         stroke: var(--Components-Buttons-button-error-fg, #DE1212);

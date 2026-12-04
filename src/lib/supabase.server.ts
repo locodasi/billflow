@@ -1,3 +1,5 @@
+import "server-only";
+
 import { createServerClient as createSSRClient } from "@supabase/ssr";
 import { createClient as createJsClient, type SupabaseClient } from "@supabase/supabase-js";
 
@@ -5,6 +7,7 @@ import type { Database } from "@/types/supabase";
 
 import { cookies } from "next/headers";
 import env from "./env";
+import serverEnv from "./env.server";
 
 export const createServerClient = async () => {
     const cookieStore = await cookies();
@@ -43,6 +46,18 @@ export function createBearerClient(token: string): SupabaseClient<Database> {
                 autoRefreshToken: false,
                 detectSessionInUrl: false,
             },
+        }
+    );
+
+    return client;
+}
+
+export function createAdminClient(): SupabaseClient<Database> {
+    const client = createJsClient<Database>(
+        env.SUPABASE_URL,
+        serverEnv.SUPABASE_SECRET_KEY, // service role: solo server, bypassa RLS
+        {
+            auth: { persistSession: false, autoRefreshToken: false },
         }
     );
 

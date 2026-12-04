@@ -25,5 +25,16 @@
       "header": "Beleg abgelehnt",
       "text": "Wir benachrichtigen Sie, wenn Ihre Zahlung abgelehnt wird"
     }
+  },
+  "token": {
+      "header": "API-Tokens",
+      "text": "Verwende es, um Billflow mit externen Tools zu verbinden.",
+      "createdAt": "Erstellt am {date, date, medium}",
+      "lastUsed": "Zuletzt verwendet vor {time}",
+      "create": "Token erstellen",
+      "renew": "Erneuern",
+      "delete": "Löschen",
+      "copy": "Kopieren",
+      "copyNow": "Kopiere es jetzt. Du kannst es später nicht erneut anzeigen."
   }
 }
