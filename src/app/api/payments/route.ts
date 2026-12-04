@@ -7,10 +7,13 @@ import { InvoiceSummary } from "@/types/Invoice";
 import { createPayment, PaymentError } from "@/lib/payments/create-payments";
 
 export const GET = withAuth(async (_request, { supabase }) => {
-    const { data, error } = await supabase.from("payments").select("*");
-    if (error) throw new HttpError(500, error.message);
 
-    return NextResponse.json(data);
+    throw new HttpError(500, "Not implemented");
+
+    // const { data, error } = await supabase.from("payments").select("*");
+    // if (error) throw new HttpError(500, error.message);
+
+    // return NextResponse.json(data);
 });
 
 export const POST = withAuth(async (request, { supabase }) => {
