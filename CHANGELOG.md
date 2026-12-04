@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.4.0](https://github.com/locodasi/billflow/compare/v1.3.0...v1.4.0) (2026-12-04)
+
+
+### Features
+
+* Api token ([020331e](https://github.com/locodasi/billflow/commit/020331e4ba80045a1a10a12ac74f85c06c53a891))
+
+
+### Bug Fixes
+
+* fix bug ([3870d17](https://github.com/locodasi/billflow/commit/3870d1783b055549a63e89201269e780cd75d175))
+* load-inovice-bug ([671b719](https://github.com/locodasi/billflow/commit/671b719931413a6d44315b1e5c26e549ed207aa0))
+
 ## [1.3.0](https://github.com/locodasi/billflow/compare/v1.2.1...v1.3.0) (2026-10-30)
 
 
